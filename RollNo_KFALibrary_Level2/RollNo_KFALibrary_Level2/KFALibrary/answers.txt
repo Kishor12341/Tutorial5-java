@@ -1,0 +1,73 @@
+KFA Public Library — Written Answers
+=====================================
+
+PART 1 — Last Week (Section A2: Concept Check)
+------------------------------------------------
+1. Encapsulation (Book class)
+By keeping title, author, isbn, price and available as private fields and only
+exposing them through getters/setters, the Book class controls HOW its data can
+be changed — e.g. setPrice() rejects a negative value before it's ever stored.
+If the fields were public, any other class could set book.price = -500 directly,
+bypassing all validation and silently corrupting the object's state. Encapsulation
+also means we can change the internal representation later (e.g. store price as
+cents instead of rupees) without breaking any code outside Book, since callers
+only ever interact through the same getter/setter methods.
+
+2. Class vs Object
+Book is the class — it's the blueprint that says every book has a title, author,
+isbn, price and availability, and defines the behaviour (toString, getters,
+setters) all books share. An object is one specific instance of that blueprint
+sitting in memory — e.g. the Book object created as
+new Book("Clean Code", "Robert Martin", "B001", 850.00) is one particular copy
+on the shelf, with its own values for those fields. The class is written once;
+many distinct Book objects (Clean Code, Effective Java, Design Patterns, ...)
+can be created from it, each with independent state.
+
+3. Why totalBooks is static
+totalBooks counts how many Book objects exist across the WHOLE program, not how
+many any single book "has" — that's a property of the class as a whole, not of
+one instance, so it belongs to the class (static) rather than to each object.
+If it weren't static, every new Book would get its own separate totalBooks field
+starting at 0, and incrementing it inside the constructor would only ever bring
+that one object's copy to 1. There would be no single shared counter, so
+getTotalBooks() couldn't report an accurate total count of books created — each
+object would only know about itself.
+
+
+PART 2 — Today (Section A2: == vs .equals() on ISBNs)
+--------------------------------------------------------
+In the demo, isbnLiteral is a String literal and isbnFromNew is built with
+new String("9789351709809") using the exact same characters. Printing
+isbnLiteral == isbnFromNew gives false, while isbnLiteral.equals(isbnFromNew)
+gives true.
+
+Why they differ: == on objects compares REFERENCES — i.e. whether both
+variables point at the same object in memory — not their contents. String
+literals are interned and reused from a shared pool, but new String(...)
+deliberately forces the creation of a brand-new object on the heap, so even
+though its characters are identical, it lives at a different memory address
+than the literal. .equals() is overridden by the String class to compare the
+actual sequence of characters instead of memory addresses, so it correctly
+reports true whenever two Strings hold the same text.
+
+Why .equals() is correct for ISBNs: what the library system actually cares
+about is whether two ISBN values represent the same book, not whether the two
+String objects happen to be the same object in memory. Using == to compare
+ISBNs would be unreliable — it might work by coincidence with literals (because
+of interning) but would silently fail for perfectly valid, equal ISBNs that
+came from different sources (e.g. one typed by a librarian, one read from a
+file or built with new String(...)). .equals() is the correct, safe choice
+because it's defined to check content equality, which is what "same ISBN"
+actually means.
+
+
+PART 3 — Today (Section D2: why HashMap lookup beats an ArrayList scan)
+----------------------------------------------------------------------
+An ArrayList lookup has to walk item by item, comparing ISBNs one at a time,
+until it either finds a match or reaches the end — O(n) work in the worst
+case. A HashMap instead runs the ISBN through a hash function to jump almost
+directly to the bucket that would hold it, so get() does a small, roughly
+constant amount of work (O(1) on average) no matter how many thousands of
+books are in the index. This is why findByIsbn() using isbnIndex.get() stays
+fast even as the catalogue grows into the thousands, while a linear ArrayList
+scan gets proportionally slower.

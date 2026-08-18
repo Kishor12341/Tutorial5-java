@@ -1,0 +1,88 @@
+
+===== LEVEL 2 - SECTION A: Data Cleaning & Receipts =====
+-- A1: sanitizeTitle() --
+"   the GREAT gatsby   " -> "The Great Gatsby"
+"harry    potter  and the   goblet OF fire" -> "Harry Potter And The Goblet Of Fire"
+"  1984   " -> "1984"
+
+-- A2: Receipt + == vs .equals() --
+---------------------------------
+        KFA PUBLIC LIBRARY       
+---------------------------------
+Member : Aarav Shrestha
+Item   : The Great Gatsby
+ISBN   : B101
+Due    : [due date placeholder]
+---------------------------------
+
+isbnLiteral == isbnFromNew   -> false
+isbnLiteral.equals(isbnFromNew) -> true
+Explanation: == compares references, new String(...) makes a distinct
+object, so == is false while .equals() correctly compares content and is true.
+
+===== LEVEL 2 - SECTION B: Shelf Grid & Array Scans =====
+-- B1: Shelf grid --
+Placed B101 at shelf 0, slot 0
+Placed B102 at shelf 0, slot 1
+Placed B103 at shelf 0, slot 2
+Placed M001 at shelf 0, slot 3
+Placed D001 at shelf 0, slot 4
+Shelf 1: [B101] [B102] [B103] [M001] [D001] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ]
+Shelf 2: [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ]
+Shelf 3: [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ]
+Shelf 4: [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ]
+Shelf 5: [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ]
+
+-- B2: findMostExpensive() / reverseInPlace() --
+Most expensive: [B203] Sapiens by Yuval Noah Harari ? Rs 999.50 (Available)
+Before reverse: Atomic Habits | The Fatal Shore | Sapiens | Shiva the God | Clean Code | 
+After reverse:  Clean Code | Shiva the God | Sapiens | The Fatal Shore | Atomic Habits | 
+
+===== LEVEL 2 - SECTION C: ArrayList Catalogue =====
+-- C1: search 'time' --
+  [M201] Time Magazine (Issue #08-2026) ? Rs 150.00 (Available)
+
+-- C2: sorted by price --
+By price ascending:
+  [M201] Time Magazine (Issue #08-2026) ? Rs 150.00 (Available)
+  [B202] The Fatal Shore by Robert Hughes ? Rs 354.00 (Available)
+  [D201] Interstellar (169 min) ? Rs 550.00 (Available)
+  [B201] Atomic Habits by James Clear ? Rs 877.00 (Available)
+  [B203] Sapiens by Yuval Noah Harari ? Rs 999.50 (Available)
+
+-- C2: sorted by title --
+By title A-Z:
+  [B201] Atomic Habits by James Clear ? Rs 877.00 (Available)
+  [D201] Interstellar (169 min) ? Rs 550.00 (Available)
+  [B203] Sapiens by Yuval Noah Harari ? Rs 999.50 (Available)
+  [B202] The Fatal Shore by Robert Hughes ? Rs 354.00 (Available)
+  [M201] Time Magazine (Issue #08-2026) ? Rs 150.00 (Available)
+
+-- C3: remove + undo --
+Removed M201? true
+After removal:
+  [B201] Atomic Habits by James Clear ? Rs 877.00 (Available)
+  [D201] Interstellar (169 min) ? Rs 550.00 (Available)
+  [B203] Sapiens by Yuval Noah Harari ? Rs 999.50 (Available)
+  [B202] The Fatal Shore by Robert Hughes ? Rs 354.00 (Available)
+Undo successful ? restored: Time Magazine
+After undo:
+  [B201] Atomic Habits by James Clear ? Rs 877.00 (Available)
+  [D201] Interstellar (169 min) ? Rs 550.00 (Available)
+  [B203] Sapiens by Yuval Noah Harari ? Rs 999.50 (Available)
+  [B202] The Fatal Shore by Robert Hughes ? Rs 354.00 (Available)
+  [M201] Time Magazine (Issue #08-2026) ? Rs 150.00 (Available)
+Nothing to undo ? removalHistory is empty.
+
+===== LEVEL 2 - SECTION D: HashSet & HashMap =====
+-- D1: HashSet borrow guard --
+Borrow B201 -> true
+Borrow B201 again -> false
+Returned B201. Currently borrowed? false
+
+-- D2: HashMap ISBN index --
+findByIsbn("B203") -> [B203] Sapiens by Yuval Noah Harari ? Rs 999.50 (Available)
+
+-- D3: Most-borrowed report --
+Frequencies: {Atomic Habits=3, Sapiens=3, Clean Code=1, The Fatal Shore=1}
+Most-borrowed title: Atomic Habits (3 times)
